@@ -1,0 +1,34 @@
+/* some cool styles form my h1 */
+h1 {
+    /* Centrado */
+    text-align: center;
+    margin: 2rem 0;
+    
+    /* Tipografía */
+    font-family: 'Arial', sans-serif;
+    font-size: 3rem;
+    font-weight: bold;
+    
+    /* Efecto de gradiente */
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    /* Sombra de texto */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* Animación sutil */
+    transition: all 0.3s ease;
+    
+    /* Espaciado de letras */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Efecto hover */
+h1:hover {
+    transform: scale(1.05);
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+}

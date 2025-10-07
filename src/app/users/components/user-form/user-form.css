@@ -1,0 +1,56 @@
+/* Estilos para el formulario de usuario */
+.user-form-container {
+  max-width: 480px;
+  margin: 1rem auto;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.user-form-container h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.form-group input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group.invalid input {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.06);
+}
+
+.error {
+  color: #e74c3c;
+  margin-top: 0.25rem;
+}
+
+.form-global-error {
+  margin-top: 1rem;
+  color: #c0392b;
+  background: #fdecea;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover { opacity: 0.95; }
