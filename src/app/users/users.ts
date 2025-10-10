@@ -9,19 +9,15 @@ import { User } from './interface/Users';
   styleUrl: './users.css'
 })
 export class Users {
-  nombre: string = '';
-  apellido: string = '';
-  edad: number = 30;
-
   users: User[] = [
-    { nombre: 'Ana', apellido: 'Gómez' },
-    { nombre: 'Luis', apellido: 'Martínez' },
-    { nombre: 'María', apellido: 'López' }
+    { id: 1, nombre: 'Ana', apellido: 'Gómez', email: 'anita_cool@hotmail.com' },
+    { id: 2, nombre: 'Luis', apellido: 'Martínez', email: 'luisito123@yahoo.com' },
+    { id: 3, nombre: 'María', apellido: 'López', email: 'mary_flowers@gmail.com' },
+    { id: 4, nombre: 'Carlos', apellido: 'Sánchez', email: 'carlitos_gamer@outlook.com' },
+    { id: 5, nombre: 'Elena', apellido: 'Rodríguez', email: 'ele_sunshine@gmail.com' }
   ];
 
-  cargarUsuario() {
-    this.nombre = 'Carlos';
-    this.apellido = 'Pérez';
-    this.edad = 35;
+  onUserCreated(newUser: User) {
+    this.users = [...this.users, newUser]; // Agrega el nuevo usuario
   }
 }

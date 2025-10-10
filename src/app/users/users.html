@@ -1,12 +1,4 @@
-<h1>users works!</h1>
-
-@if (edad > 20) {
-<p>Hola, {{ nombre }} {{ apellido }}. Tienes más de 20 años.</p>
-}
-
-
-<input type="text" [(ngModel)]="nombre" placeholder="Nombre">
-<input type="text" [(ngModel)]="apellido" placeholder="Apellido">
-
-<app-user-list [users]="users"></app-user-list>
-<app-user-form></app-user-form>
+<div class="aperture-workspace">
+  <app-user-list [users]="users"></app-user-list>
+  <app-user-form (userCreated)="onUserCreated($event)"></app-user-form>
+</div>

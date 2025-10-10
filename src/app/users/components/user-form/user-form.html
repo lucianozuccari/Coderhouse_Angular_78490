@@ -1,36 +1,67 @@
-<div class="user-form-container">
-  <h2>Formulario de Usuario</h2>
-  <form [formGroup]="userForm" (ngSubmit)="onsubmit()" novalidate>
-    <div class="form-group" [class.invalid]="nombre?.invalid && (nombre?.touched || nombre?.dirty)">
-      <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre" formControlName="nombre" />
-      <div class="error" *ngIf="nombre?.errors && (nombre?.touched || nombre?.dirty)">
-        <small *ngIf="nombre?.hasError('required')">El nombre es obligatorio.</small>
-        <small *ngIf="nombre?.hasError('minlength')">El nombre debe tener al menos 3 caracteres.</small>
-      </div>
-    </div>
+<div class="aperture-form-container">
+  <h2 class="aperture-form-title"><mat-icon class="icon">person</mat-icon>REGISTRO DE USUARIO</h2>
 
-    <div
-      class="form-group"
-      [class.invalid]="apellido?.invalid && (apellido?.touched || apellido?.dirty)"
-    >
-      <label for="apellido">Apellido:</label>
-      <input type="text" id="apellido" name="apellido" formControlName="apellido" />
-      <div class="error" *ngIf="apellido?.errors && (apellido?.touched || apellido?.dirty)">
-        <small *ngIf="apellido?.hasError('required')">El apellido es obligatorio.</small>
-        <small *ngIf="apellido?.hasError('minlength')">El apellido debe tener al menos 3 caracteres.</small>
+  <form [formGroup]="userForm" (ngSubmit)="onsubmit()" novalidate class="aperture-form">
+    <div class="form-row">
+      <div
+        class="form-field"
+        [class.invalid]="nombre?.invalid && (nombre?.touched || nombre?.dirty)"
+      >
+        <label for="nombre" class="field-label">NOMBRE</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          formControlName="nombre"
+          class="field-input"
+          placeholder="Ingrese nombre..."
+        />
+        <div class="field-errors" *ngIf="nombre?.errors && (nombre?.touched || nombre?.dirty)">
+          <small *ngIf="nombre?.hasError('required')">⚠ Obligatorio</small>
+          <small *ngIf="nombre?.hasError('minlength')">⚠ Mín. 3 caracteres</small>
+        </div>
       </div>
-    </div>
 
-    <div class="form-group" [class.invalid]="email?.invalid && (email?.touched || email?.dirty)">
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" formControlName="email" />
-      <div class="error" *ngIf="email?.errors && (email?.touched || email?.dirty)">
-        <small *ngIf="email?.hasError('required')">El email es obligatorio.</small>
-        <small *ngIf="email?.hasError('email')">El email no tiene un formato válido.</small>
+      <div
+        class="form-field"
+        [class.invalid]="apellido?.invalid && (apellido?.touched || apellido?.dirty)"
+      >
+        <label for="apellido" class="field-label">APELLIDO</label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          formControlName="apellido"
+          class="field-input"
+          placeholder="Ingrese apellido..."
+        />
+        <div
+          class="field-errors"
+          *ngIf="apellido?.errors && (apellido?.touched || apellido?.dirty)"
+        >
+          <small *ngIf="apellido?.hasError('required')">⚠ Obligatorio</small>
+          <small *ngIf="apellido?.hasError('minlength')">⚠ Mín. 3 caracteres</small>
+        </div>
       </div>
-    </div>
 
-    <button type="submit" class="btn">Crear usuario</button>
+      <div class="form-field" [class.invalid]="email?.invalid && (email?.touched || email?.dirty)">
+        <label for="email" class="field-label">EMAIL</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          formControlName="email"
+          class="field-input"
+          placeholder="ejemplo@aperture.science"
+        />
+        <div class="field-errors" *ngIf="email?.errors && (email?.touched || email?.dirty)">
+          <small *ngIf="email?.hasError('required')">⚠ Obligatorio</small>
+          <small *ngIf="email?.hasError('email')">⚠ Formato inválido</small>
+        </div>
+      </div>
+      <button type="submit" class="aperture-submit-btn" [disabled]="userForm.invalid">
+        <span class="btn-text">REGISTRAR</span>
+      </button>
+    </div>
   </form>
 </div>

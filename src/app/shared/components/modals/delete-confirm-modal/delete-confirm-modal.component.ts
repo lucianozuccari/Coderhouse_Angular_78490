@@ -20,10 +20,10 @@ export class DeleteConfirmModalComponent {
   @Input() isVisible = false;
   @Input() isDeleting = false;
 
-  /** Mensaje de confirmación principal */
+  
   @Input() confirmMessage: string | null = null;
 
-  /** Contenido extra opcional (puede ser HTML o bindings del padre) */
+  
   @Input() extraInfoTemplate?: TemplateRef<any>;
 
   @Output() closeModalEvent = new EventEmitter<void>();

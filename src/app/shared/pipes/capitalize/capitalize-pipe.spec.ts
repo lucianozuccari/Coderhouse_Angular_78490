@@ -1,11 +1,8 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { CapitalizePipe } from './capitalize-pipe';
 
-@Pipe({
-  name: 'capitalize',
-  standalone: false,
-})
-export class CapitalizePipe implements PipeTransform {
-  transform(value: string): string {
-    return value.charAt(0).toUpperCase() + value.slice(1);
-  }
-}
+describe('CapitalizePipe', () => {
+  it('create an instance', () => {
+    const pipe = new CapitalizePipe();
+    expect(pipe).toBeTruthy();
+  });
+});

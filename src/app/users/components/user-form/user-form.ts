@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { User } from '../../interface/Users';
 
 @Component({
   selector: 'app-user-form',
@@ -8,6 +9,8 @@ import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/fo
   styleUrls: ['./user-form.css'],
 })
 export class UserForm {
+  @Output() userCreated = new EventEmitter<User>();
+  
   public userForm: FormGroup;
 
   constructor(private fb: FormBuilder) {
@@ -18,7 +21,6 @@ export class UserForm {
     });
   }
 
-  // Getters para usar en la plantilla
   get nombre(): AbstractControl | null {
     return this.userForm.get('nombre');
   }
@@ -32,11 +34,18 @@ export class UserForm {
   }
 
   onsubmit() {
-    console.log('Formulario enviado');
     if (this.userForm.valid) {
-      console.log(this.userForm.value);
+      const newUser: User = {
+        id: Date.now(), // Genera un ID temporal
+        nombre: this.userForm.value.nombre,
+        apellido: this.userForm.value.apellido,
+        email: this.userForm.value.email
+      };
+      
+      this.userCreated.emit(newUser);
+      this.userForm.reset(); // Limpia el formulario
+      console.log('Usuario creado:', newUser);
     } else {
-      // Marcar todos como touched para que se muestren los errores
       this.userForm.markAllAsTouched();
       console.log('Formulario no válido');
     }
