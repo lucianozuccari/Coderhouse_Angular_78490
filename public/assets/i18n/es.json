@@ -11,5 +11,13 @@
     "CANCEL": "Cancelar",
     "DELETE": "Eliminar",
     "DELETING": "Eliminando..."
+  },
+  "HEADERS": {
+    "USERS": "Usuarios",
+    "NAME": "Nombre",
+    "EMAIL": "Correo electrónico",
+    "ACTIONS": "Acciones",
+    "ADD_USER": "Agregar Usuario",
+    "EDIT_USER": "Editar Usuario"
   }
 }

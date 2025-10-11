@@ -32,8 +32,8 @@
         Cancelar
       </button>
       <button mat-button type="button" class="delete-button" (click)="confirmDelete()" [disabled]="isDeleting">
-        <span *ngIf="isDeleting" class="spinner"></span>
-        <mat-icon *ngIf="!isDeleting">delete</mat-icon>
+        
+        <mat-icon>delete</mat-icon>
         {{ isDeleting ? 'Eliminando...' : 'Eliminar' }}
       </button>
     </div>

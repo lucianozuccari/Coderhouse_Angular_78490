@@ -5,10 +5,6 @@ import { MatTableModule } from '@angular/material/table';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { UsersModule } from './users/users-module';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-
-
-
 
 
 @NgModule({
@@ -19,8 +15,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
     BrowserModule,
     AppRoutingModule,
     UsersModule,
-    MatTableModule,
-
+    MatTableModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
