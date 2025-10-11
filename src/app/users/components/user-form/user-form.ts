@@ -36,7 +36,7 @@ export class UserForm {
   onsubmit() {
     if (this.userForm.valid) {
       const newUser: User = {
-        id: Date.now(), // Genera un ID temporal
+        id: Date.now(),
         nombre: this.userForm.value.nombre,
         apellido: this.userForm.value.apellido,
         email: this.userForm.value.email

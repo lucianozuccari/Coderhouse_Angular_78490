@@ -1,18 +1,14 @@
 <div class="aperture-container">
-  
-  <h2 class="aperture-title">
-    <mat-icon class="icon">people</mat-icon>LISTA DE USUARIOS
-  </h2>
+  <h2 class="aperture-title"><mat-icon class="icon">people</mat-icon>LISTA DE USUARIOS</h2>
 
   <div class="mat-elevation-z8 aperture-table-container">
     <table mat-table [dataSource]="dataSource" class="aperture-table">
-      
       <!-- ID Column -->
       <ng-container matColumnDef="id">
         <th mat-header-cell *matHeaderCellDef>#</th>
         <td mat-cell *matCellDef="let element">{{ element.id }}</td>
       </ng-container>
-      
+
       <!-- Nombre Column -->
       <ng-container matColumnDef="nombre">
         <th mat-header-cell *matHeaderCellDef>Nombre</th>
@@ -20,12 +16,12 @@
           {{ element.nombre | capitalize }}
         </td>
       </ng-container>
-      
+
       <!-- Apellido Column -->
       <ng-container matColumnDef="apellido">
         <th mat-header-cell *matHeaderCellDef>Apellido</th>
         <td mat-cell *matCellDef="let element">
-          {{ element.apellido | capitalize}}
+          {{ element.apellido | capitalize }}
         </td>
       </ng-container>
 
@@ -41,18 +37,37 @@
       <ng-container matColumnDef="acciones">
         <th mat-header-cell *matHeaderCellDef>Acciones</th>
         <td mat-cell *matCellDef="let element">
-          <button mat-icon-button color="primary" class="action-btn">
+          <button mat-icon-button color="primary" class="action-btn" (click)="onEdit(element)">
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button color="warn" class="action-btn">
+          <button mat-icon-button color="warn" class="action-btn" (click)="onDelete(element)">
             <mat-icon>delete</mat-icon>
           </button>
         </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
-          class="aperture-row"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" class="aperture-row"></tr>
     </table>
   </div>
 </div>
+
+<!-- Modal de confirmación -->
+<delete-confirm-modal
+  [isVisible]="isModalVisible"
+  [isDeleting]="isDeleting"
+  [confirmMessage]="getConfirmMessage()"
+  [extraInfoTemplate]="TemplateInfoTpl"
+  (closeModalEvent)="closeModal()"
+  (confirmDeleteEvent)="confirmDelete()"
+>
+</delete-confirm-modal>
+
+<ng-template #TemplateInfoTpl>
+  <div class="form-info">
+    <p><strong>ID:</strong> {{ userToDelete?.id }}</p>
+    <p><strong>Nombre:</strong> {{ userToDelete?.nombre }}</p>
+    <p><strong>Apellido:</strong> {{ userToDelete?.apellido }}</p>
+    <p><strong>Email:</strong> {{ userToDelete?.email }}</p>
+  </div>
+</ng-template>

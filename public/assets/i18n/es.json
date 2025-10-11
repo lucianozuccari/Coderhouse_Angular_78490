@@ -3,5 +3,13 @@
     "TITLE": "Proyecto Angular de Coderhouse",
     "ENGLISH": "Inglés",
     "SPANISH": "Español"
+  },
+ 
+  "ADVANCED": {
+    "CONFIRM_DELETE": "Confirmar eliminación",
+    "DELETE_WARNING": "Esta acción no se puede deshacer.",
+    "CANCEL": "Cancelar",
+    "DELETE": "Eliminar",
+    "DELETING": "Eliminando..."
   }
 }

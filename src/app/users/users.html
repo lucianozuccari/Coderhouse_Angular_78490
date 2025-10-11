@@ -1,4 +1,7 @@
 <div class="aperture-workspace">
-  <app-user-list [users]="users"></app-user-list>
+  <app-user-list 
+    [users]="users" 
+    (userDeleted)="onUserDeleted($event)">
+  </app-user-list>
   <app-user-form (userCreated)="onUserCreated($event)"></app-user-form>
 </div>
